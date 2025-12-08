@@ -1,0 +1,2 @@
+class GracefulExit(SystemExit):
+    pass

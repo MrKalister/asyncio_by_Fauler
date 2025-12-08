@@ -1,0 +1,25 @@
+import asyncio
+import signal
+from asyncio import AbstractEventLoop
+from typing import Set
+
+from util.delay import delay
+
+DEMO_DELAY_SEC = 20
+
+
+def cancel_tasks():
+    print("Get signal SIGNT!")
+    tasks: Set[asyncio.Task] = asyncio.all_tasks()
+    print(f"Removing {len(tasks)} tasks.")
+    [task.cancel() for task in tasks]
+
+
+async def main():
+    loop: AbstractEventLoop = asyncio.get_running_loop()
+    loop.add_signal_handler(signal.SIGINT, cancel_tasks)
+    await delay(DEMO_DELAY_SEC)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
