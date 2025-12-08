@@ -19,8 +19,8 @@ async def echo(
     loop: AbstractEventLoop,
 ):
     # Asyncio will kill every task when the app stops.
-    # When it happens asyncio raise CanceledError in string,
-    # where await is for each working task.
+    # When it happens asyncio raise CanceledError
+    # for each working task in row where await is as a sign to stop.
     # So bypassing it we correctly close the socket in finally part.
     try:
         while data := await loop.sock_recv(sock, BUFFER_SIZE):
